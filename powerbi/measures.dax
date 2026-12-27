@@ -1,0 +1,288 @@
+// =============================================================================
+// AngkorMart Commerce — Production DAX Measure Library
+// Load into a dedicated `_Measures` table and assign Display Folders below.
+// Dataset: Synthetic Cambodian Multi-Branch Retail Benchmark (seed=20260413)
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// Display Folder: 01 Core KPIs
+// -----------------------------------------------------------------------------
+
+Total GMV =
+SUM(fact_orders[order_total_usd])
+
+Delivered Revenue =
+CALCULATE(
+    SUM(fact_orders[order_total_usd]),
+    fact_orders[is_delivered] = TRUE()
+)
+
+Delivered Revenue (KHR) =
+CALCULATE(
+    SUMX(
+        fact_orders,
+        fact_orders[order_total_usd] * fact_orders[fx_rate_khr_per_usd]
+    ),
+    fact_orders[is_delivered] = TRUE()
+)
+
+Delivered Item Revenue =
+CALCULATE(
+    SUM(fact_order_items[item_revenue_usd]),
+    fact_order_items[is_delivered] = TRUE()
+)
+
+Gross Margin $ =
+CALCULATE(
+    SUM(fact_order_items[item_gross_margin_usd]),
+    fact_order_items[is_delivered] = TRUE()
+)
+
+Gross Margin % =
+DIVIDE([Gross Margin $], [Delivered Item Revenue], 0)
+
+Total Orders =
+DISTINCTCOUNT(fact_orders[order_id])
+
+Delivered Orders =
+CALCULATE(
+    DISTINCTCOUNT(fact_orders[order_id]),
+    fact_orders[is_delivered] = TRUE()
+)
+
+AOV =
+DIVIDE([Delivered Revenue], [Delivered Orders], 0)
+
+Cancellation Rate % =
+DIVIDE(
+    CALCULATE(
+        DISTINCTCOUNT(fact_orders[order_id]),
+        fact_orders[is_cancelled] = TRUE()
+    ),
+    [Total Orders],
+    0
+)
+
+On-Time Delivery % =
+VAR OnlineDelivered =
+    CALCULATE(
+        DISTINCTCOUNT(fact_orders[order_id]),
+        fact_orders[is_delivered] = TRUE(),
+        fact_orders[channel] = "Online Delivery"
+    )
+VAR OnlineOnTime =
+    CALCULATE(
+        DISTINCTCOUNT(fact_orders[order_id]),
+        fact_orders[is_delivered] = TRUE(),
+        fact_orders[channel] = "Online Delivery",
+        fact_orders[is_on_time_delivery] = TRUE()
+    )
+RETURN
+    DIVIDE(OnlineOnTime, OnlineDelivered, 0)
+
+Avg Review Score =
+CALCULATE(
+    AVERAGE(fact_orders[review_score]),
+    fact_orders[is_delivered] = TRUE(),
+    NOT ISBLANK(fact_orders[review_score])
+)
+
+KHQR Payment Share % =
+DIVIDE(
+    CALCULATE(
+        DISTINCTCOUNT(fact_orders[order_id]),
+        fact_orders[primary_payment_method] = "KHQR"
+    ),
+    [Total Orders],
+    0
+)
+
+// -----------------------------------------------------------------------------
+// Display Folder: 02 Time Intelligence
+// -----------------------------------------------------------------------------
+
+Delivered Revenue Prior Month =
+CALCULATE(
+    [Delivered Revenue],
+    DATEADD(dim_date[full_date], -1, MONTH)
+)
+
+Revenue MoM % =
+DIVIDE(
+    [Delivered Revenue] - [Delivered Revenue Prior Month],
+    [Delivered Revenue Prior Month],
+    BLANK()
+)
+
+Delivered Revenue PY =
+CALCULATE(
+    [Delivered Revenue],
+    SAMEPERIODLASTYEAR(dim_date[full_date])
+)
+
+Revenue YoY % =
+DIVIDE(
+    [Delivered Revenue] - [Delivered Revenue PY],
+    [Delivered Revenue PY],
+    BLANK()
+)
+
+Rolling 30D Revenue =
+CALCULATE(
+    [Delivered Revenue],
+    DATESINPERIOD(
+        dim_date[full_date],
+        MAX(dim_date[full_date]),
+        -30,
+        DAY
+    )
+)
+
+YTD Revenue =
+TOTALYTD([Delivered Revenue], dim_date[full_date])
+
+// -----------------------------------------------------------------------------
+// Display Folder: 03 Retention & RFM
+// -----------------------------------------------------------------------------
+
+Delivered Customers =
+CALCULATE(
+    DISTINCTCOUNT(fact_orders[customer_unique_id]),
+    fact_orders[is_delivered] = TRUE()
+)
+
+Repeat Purchase Rate % =
+VAR RepeatCust =
+    CALCULATE(
+        DISTINCTCOUNT(dim_customers[customer_unique_id]),
+        dim_customers[is_repeat_customer] = TRUE()
+    )
+VAR ActiveCust =
+    CALCULATE(
+        DISTINCTCOUNT(dim_customers[customer_unique_id]),
+        dim_customers[delivered_orders] > 0
+    )
+RETURN
+    DIVIDE(RepeatCust, ActiveCust, 0)
+
+Repeat Order Revenue =
+CALCULATE(
+    [Delivered Revenue],
+    fact_orders[is_repeat_order] = TRUE()
+)
+
+New Customer Revenue =
+CALCULATE(
+    [Delivered Revenue],
+    fact_orders[is_repeat_order] = FALSE()
+)
+
+Cohort Retention % =
+DIVIDE(
+    SUM(mart_cohort_retention[active_customers]),
+    SUM(mart_cohort_retention[cohort_size_customers]),
+    0
+)
+
+Top 20% Pareto Revenue Share =
+VAR CustomersTbl =
+    FILTER(
+        ALL(dim_customers[customer_unique_id]),
+        CALCULATE([Delivered Revenue]) > 0
+    )
+VAR TotalCust = COUNTROWS(CustomersTbl)
+VAR Top20Count = ROUNDUP(TotalCust * 0.20, 0)
+VAR Top20Customers =
+    TOPN(
+        Top20Count,
+        CustomersTbl,
+        CALCULATE([Delivered Revenue]),
+        DESC
+    )
+VAR Top20Rev =
+    CALCULATE([Delivered Revenue], Top20Customers)
+RETURN
+    DIVIDE(Top20Rev, CALCULATE([Delivered Revenue], CustomersTbl), 0)
+
+RFM Revenue Share % =
+DIVIDE(
+    SUM(mart_rfm_segments[total_revenue_usd]),
+    CALCULATE(SUM(mart_rfm_segments[total_revenue_usd]), ALL(mart_rfm_segments)),
+    0
+)
+
+// -----------------------------------------------------------------------------
+// Display Folder: 04 Operations & SLA
+// -----------------------------------------------------------------------------
+
+1-Star Review Rate % =
+VAR Reviewed =
+    CALCULATE(
+        COUNT(fact_orders[review_score]),
+        fact_orders[is_delivered] = TRUE(),
+        NOT ISBLANK(fact_orders[review_score])
+    )
+VAR OneStar =
+    CALCULATE(
+        COUNT(fact_orders[review_score]),
+        fact_orders[is_delivered] = TRUE(),
+        fact_orders[review_score] = 1
+    )
+RETURN
+    DIVIDE(OneStar, Reviewed, 0)
+
+Freight-to-Price Ratio % =
+VAR OnlineFreight =
+    CALCULATE(
+        SUM(fact_orders[freight_usd]),
+        fact_orders[is_delivered] = TRUE(),
+        fact_orders[channel] = "Online Delivery"
+    )
+VAR OnlineGMV =
+    CALCULATE(
+        SUM(fact_orders[gross_merchandise_value_usd]),
+        fact_orders[is_delivered] = TRUE(),
+        fact_orders[channel] = "Online Delivery"
+    )
+RETURN
+    DIVIDE(OnlineFreight, OnlineGMV, 0)
+
+COD Cancellation Rate % =
+DIVIDE(
+    CALCULATE(
+        DISTINCTCOUNT(fact_orders[order_id]),
+        fact_orders[channel] = "Online Delivery",
+        fact_orders[primary_payment_method] = "Cash",
+        fact_orders[is_cancelled] = TRUE()
+    ),
+    CALCULATE(
+        DISTINCTCOUNT(fact_orders[order_id]),
+        fact_orders[channel] = "Online Delivery",
+        fact_orders[primary_payment_method] = "Cash"
+    ),
+    0
+)
+
+KHQR Cancellation Rate % =
+DIVIDE(
+    CALCULATE(
+        DISTINCTCOUNT(fact_orders[order_id]),
+        fact_orders[channel] = "Online Delivery",
+        fact_orders[primary_payment_method] = "KHQR",
+        fact_orders[is_cancelled] = TRUE()
+    ),
+    CALCULATE(
+        DISTINCTCOUNT(fact_orders[order_id]),
+        fact_orders[channel] = "Online Delivery",
+        fact_orders[primary_payment_method] = "KHQR"
+    ),
+    0
+)
+
+Late Online Shipments =
+CALCULATE(
+    DISTINCTCOUNT(fact_orders[order_id]),
+    fact_orders[is_delivered] = TRUE(),
+    fact_orders[channel] = "Online Delivery",
+    fact_orders[days_late] > 0
+)

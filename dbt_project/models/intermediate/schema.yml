@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: int_fx_calendar_daily
+    description: Continuous daily calendar spine (2024-01-01 to 2025-12-31) with LOCF NBC USD/KHR FX rates and Cambodian holiday flags.
+    columns:
+      - name: full_date
+        tests: [unique, not_null]
+      - name: date_key
+        tests: [unique, not_null]
+      - name: fx_rate_khr_per_usd
+        tests: [not_null]
+
+  - name: int_order_items_enriched
+    description: Order line items enriched with product attributes, resolved customer_unique_id, and daily FX-normalized USD amounts.
+    columns:
+      - name: order_item_sk
+        tests: [unique, not_null]
+      - name: item_revenue_usd
+        tests: [not_null]
+      - name: freight_usd
+        tests: [not_null]
+
+  - name: int_order_payments_agg
+    description: Pre-aggregated order payments at strict 1-row-per-order_id grain to eliminate split-payment fan-out bugs.
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: payment_total_usd
+        tests: [not_null]
+      - name: primary_payment_method
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['KHQR', 'Cash', 'Card', 'Wing', 'Voucher']
+
+  - name: int_orders_enriched
+    description: Order-grain integration joining item rollups, aggregated payments, customer identity resolution, reviews, SLA buckets, and repeat lifecycle flags.
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: customer_unique_id
+        tests: [not_null]
+      - name: sla_bucket
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['On Time / Early', '1-3 Days Late', '4-6 Days Late', '7+ Days Late', 'Not Delivered']
+
+  - name: int_customer_rfm
+    description: RFM scoring and segmentation across all customers with at least one delivered order (snapshot date 2026-01-01).
+    columns:
+      - name: customer_unique_id
+        tests: [unique, not_null]
+      - name: rfm_segment
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Champions', 'Loyal', 'Potential Loyalists', 'At Risk', 'Hibernating', 'Lost']

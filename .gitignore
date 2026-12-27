@@ -1,0 +1,38 @@
+# Python virtual environments & bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+
+# Secrets & environment files (never commit)
+.env
+.env.*
+*.secret*
+*.pem
+*.key
+credentials.json
+
+# Raw data & local DuckDB warehouse binary (reproducible via run_pipeline.ps1)
+data/raw/*.csv
+data/warehouse.duckdb
+data/warehouse.duckdb.wal
+data/warehouse.duckdb.tmp
+
+# dbt artifacts & local profile
+dbt_project/target/
+dbt_project/dbt_packages/
+dbt_project/logs/
+dbt_project/profiles.yml
+dbt_project/.user.yml
+
+# Large CSV exports (keep compact Parquet exports for cloud dashboard deploy)
+exports/csv/
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

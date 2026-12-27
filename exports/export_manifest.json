@@ -1,0 +1,63 @@
+{
+  "generated_utc": "2026-12-27T08:59:55.215779+00:00",
+  "synthetic": true,
+  "dataset": "AngkorMart Commerce (Cambodian Multi-Branch Retail Benchmark)",
+  "total_parquet_bytes": 10849943,
+  "total_parquet_mb": 10.35,
+  "tables": {
+    "dim_date": {
+      "row_count": 731,
+      "parquet_bytes": 13303,
+      "csv_bytes": 88761,
+      "parquet_sha256": "4c61bd4c7544044175e6b660c25194caf38c8fa9ee1a3c9c3d9ecd57e0d7e4a9"
+    },
+    "dim_customers": {
+      "row_count": 24000,
+      "parquet_bytes": 669014,
+      "csv_bytes": 3678600,
+      "parquet_sha256": "048505e7056fb0fe286fadefea20f986a5c6f82bc621bdfb566aabea3ea8719e"
+    },
+    "dim_products": {
+      "row_count": 320,
+      "parquet_bytes": 14554,
+      "csv_bytes": 38551,
+      "parquet_sha256": "91cbd6250880e80a0c62f4410f6dd08d7e74cb758ccfd349b9f4bc2507a68246"
+    },
+    "dim_sellers": {
+      "row_count": 65,
+      "parquet_bytes": 7165,
+      "csv_bytes": 9028,
+      "parquet_sha256": "5da2dd2b8ed15e196a0783ce656dbac875adf1ee7a3100585e634fb74f1a607c"
+    },
+    "fact_orders": {
+      "row_count": 59811,
+      "parquet_bytes": 4982054,
+      "csv_bytes": 23231690,
+      "parquet_sha256": "3c520bab9d5c18cdf37b310cefbe5d66b77fb04aebc99a016a836aea9aca8ebd"
+    },
+    "fact_order_items": {
+      "row_count": 104934,
+      "parquet_bytes": 5152203,
+      "csv_bytes": 22417094,
+      "parquet_sha256": "e3bf8148f226af9849bd93b55ce115df7945a41d789229f6cd4d4feaf72fd316"
+    },
+    "mart_cohort_retention": {
+      "row_count": 234,
+      "parquet_bytes": 7532,
+      "csv_bytes": 12408,
+      "parquet_sha256": "b73ffc355a19578d381b4aed732cab8a2387a9ebacc05c19b6391f897eba204c"
+    },
+    "mart_rfm_segments": {
+      "row_count": 6,
+      "parquet_bytes": 2145,
+      "csv_bytes": 586,
+      "parquet_sha256": "85a008bc6ab32c015811f49a1e597c078469ab231a4318cbbd1a5dc4d6a95b43"
+    },
+    "mart_delivery_sla_impact": {
+      "row_count": 4,
+      "parquet_bytes": 1973,
+      "csv_bytes": 458,
+      "parquet_sha256": "a42b67ece817e4023f2a5503135d872c02f4f73f7b921ca2712fac8667e8ef41"
+    }
+  }
+}

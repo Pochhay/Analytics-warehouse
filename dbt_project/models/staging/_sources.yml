@@ -1,0 +1,29 @@
+version: 2
+
+sources:
+  - name: raw
+    description: >
+      Untouched synthetic raw CSV tables loaded into DuckDB schema `raw` by
+      `scripts/ingest_raw.py` (AngkorMart Commerce benchmark, seed=20260413).
+      All columns are ingested as VARCHAR to preserve source anomalies for
+      auditable cleaning in staging.
+    schema: raw
+    tables:
+      - name: raw_fx_rates
+        description: Weekday-only NBC reference USD/KHR exchange rates (weekends & holidays missing).
+      - name: raw_category_mapping
+        description: Raw/Khmer-romanized category labels mapped to clean English categories & departments.
+      - name: raw_products
+        description: SKU catalog with messy category casing/whitespace, costs, weights, and list prices (USD).
+      - name: raw_sellers
+        description: Internal branch fulfillment hubs and 3P partner merchants across PP, SR, and SHV.
+      - name: raw_customers
+        description: Customer account records (includes guest/secondary accounts causing identity splits).
+      - name: raw_orders
+        description: Order headers across Online Delivery, In-Store POS, and Click & Collect (contains ~0.4% exact dupes).
+      - name: raw_order_items
+        description: Order line items denominated in mixed USD/KHR variants.
+      - name: raw_order_payments
+        description: Payment legs (KHQR, Cash, Card, Wing, Voucher) including split-payment orders.
+      - name: raw_order_reviews
+        description: Customer review scores & comments (contains ~0.4% duplicate review_id rows).

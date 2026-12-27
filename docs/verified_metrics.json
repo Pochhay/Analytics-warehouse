@@ -1,0 +1,674 @@
+{
+  "generated_utc": "2026-12-27T08:59:55.599917+00:00",
+  "synthetic": true,
+  "dataset": "AngkorMart Commerce (Cambodian Multi-Branch Retail Benchmark, seed=20260413)",
+  "queries": {
+    "kpi_scorecard_yoy": [
+      {
+        "year": 2024,
+        "total_orders": 24828,
+        "delivered_orders": 23021,
+        "cancelled_orders": 1346,
+        "total_gmv_usd": 1674432.16,
+        "delivered_revenue_usd": 1554840.87,
+        "delivered_revenue_khr": 6324164750.0,
+        "gross_margin_usd": 536208.06,
+        "delivered_gmv_ex_freight_usd": 1485316.6,
+        "aov_usd": 67.54,
+        "cancellation_rate_pct": 5.42,
+        "online_ontime_delivery_pct": 76.58,
+        "avg_review_score": 4.24,
+        "khqr_order_share_pct": 44.53,
+        "khr_native_order_share_pct": 39.15,
+        "unique_delivered_customers": 13263,
+        "gross_margin_pct": 36.1,
+        "revenue_yoy_pct": null
+      },
+      {
+        "year": 2025,
+        "total_orders": 34983,
+        "delivered_orders": 32337,
+        "cancelled_orders": 1539,
+        "total_gmv_usd": 2455713.21,
+        "delivered_revenue_usd": 2261221.33,
+        "delivered_revenue_khr": 9184347558.0,
+        "gross_margin_usd": 774580.86,
+        "delivered_gmv_ex_freight_usd": 2163093.87,
+        "aov_usd": 69.93,
+        "cancellation_rate_pct": 4.4,
+        "online_ontime_delivery_pct": 77.18,
+        "avg_review_score": 4.25,
+        "khqr_order_share_pct": 57.97,
+        "khr_native_order_share_pct": 38.37,
+        "unique_delivered_customers": 13220,
+        "gross_margin_pct": 35.81,
+        "revenue_yoy_pct": 45.43
+      }
+    ],
+    "fanout_reconciliation_proof": [
+      {
+        "naive_join_total_usd": 5006509.85,
+        "naive_row_count": 126440,
+        "mart_items_total_usd": 4130145.37,
+        "clean_item_rows": 104934,
+        "mart_orders_total_usd": 4130145.37,
+        "mart_payments_total_usd": 4130145.37,
+        "clean_order_rows": 59811,
+        "fanout_overstatement_usd": 876364.48,
+        "fanout_overstatement_pct": 21.22,
+        "items_vs_orders_variance_usd": 0.0,
+        "orders_vs_payments_variance_usd": 0.0
+      }
+    ],
+    "pareto_customer_concentration": [
+      {
+        "spend_quintile": 1,
+        "customer_tier": "Top 20% (Q1)",
+        "customer_count": 4641,
+        "tier_revenue_usd": 2122337.78,
+        "revenue_share_pct": 55.62,
+        "cumulative_revenue_share_pct": 55.62,
+        "avg_ltv_usd": 457.3
+      },
+      {
+        "spend_quintile": 2,
+        "customer_tier": "20%-40% (Q2)",
+        "customer_count": 4641,
+        "tier_revenue_usd": 822961.05,
+        "revenue_share_pct": 21.57,
+        "cumulative_revenue_share_pct": 77.18,
+        "avg_ltv_usd": 177.32
+      },
+      {
+        "spend_quintile": 3,
+        "customer_tier": "40%-60% (Q3)",
+        "customer_count": 4641,
+        "tier_revenue_usd": 484143.88,
+        "revenue_share_pct": 12.69,
+        "cumulative_revenue_share_pct": 89.87,
+        "avg_ltv_usd": 104.32
+      },
+      {
+        "spend_quintile": 4,
+        "customer_tier": "60%-80% (Q4)",
+        "customer_count": 4641,
+        "tier_revenue_usd": 271443.48,
+        "revenue_share_pct": 7.11,
+        "cumulative_revenue_share_pct": 96.98,
+        "avg_ltv_usd": 58.49
+      },
+      {
+        "spend_quintile": 5,
+        "customer_tier": "Bottom 20% (Q5)",
+        "customer_count": 4641,
+        "tier_revenue_usd": 115176.01,
+        "revenue_share_pct": 3.02,
+        "cumulative_revenue_share_pct": 100.0,
+        "avg_ltv_usd": 24.82
+      }
+    ],
+    "category_branch_concentration": [
+      {
+        "category_en": "Electronics & Accessories",
+        "department_en": "Tech & Home",
+        "delivered_orders": 9075,
+        "units_sold": 12406,
+        "item_revenue_usd": 750160.21,
+        "gross_margin_usd": 234159.67,
+        "gross_margin_pct": 31.21,
+        "revenue_share_pct": 20.56
+      },
+      {
+        "category_en": "Home & Living",
+        "department_en": "Tech & Home",
+        "delivered_orders": 10380,
+        "units_sold": 14332,
+        "item_revenue_usd": 536607.99,
+        "gross_margin_usd": 189598.95,
+        "gross_margin_pct": 35.33,
+        "revenue_share_pct": 14.71
+      },
+      {
+        "category_en": "Mother & Baby",
+        "department_en": "Everyday Essentials",
+        "delivered_orders": 10684,
+        "units_sold": 14665,
+        "item_revenue_usd": 509206.77,
+        "gross_margin_usd": 149678.42,
+        "gross_margin_pct": 29.39,
+        "revenue_share_pct": 13.96
+      },
+      {
+        "category_en": "Fashion & Apparel",
+        "department_en": "Lifestyle",
+        "delivered_orders": 13147,
+        "units_sold": 18473,
+        "item_revenue_usd": 508351.64,
+        "gross_margin_usd": 223749.0,
+        "gross_margin_pct": 44.01,
+        "revenue_share_pct": 13.93
+      },
+      {
+        "category_en": "Sports & Outdoor",
+        "department_en": "Lifestyle",
+        "delivered_orders": 10040,
+        "units_sold": 13715,
+        "item_revenue_usd": 461125.99,
+        "gross_margin_usd": 174760.25,
+        "gross_margin_pct": 37.9,
+        "revenue_share_pct": 12.64
+      },
+      {
+        "category_en": "Health & Beauty",
+        "department_en": "Personal Care",
+        "delivered_orders": 12053,
+        "units_sold": 16594,
+        "item_revenue_usd": 354018.49,
+        "gross_margin_usd": 172371.13,
+        "gross_margin_pct": 48.69,
+        "revenue_share_pct": 9.7
+      },
+      {
+        "category_en": "Office & Stationery",
+        "department_en": "Lifestyle",
+        "delivered_orders": 11005,
+        "units_sold": 15191,
+        "item_revenue_usd": 295513.75,
+        "gross_margin_usd": 121774.85,
+        "gross_margin_pct": 41.21,
+        "revenue_share_pct": 8.1
+      },
+      {
+        "category_en": "Groceries & Beverages",
+        "department_en": "Everyday Essentials",
+        "delivered_orders": 13507,
+        "units_sold": 18955,
+        "item_revenue_usd": 233425.64,
+        "gross_margin_usd": 44696.66,
+        "gross_margin_pct": 19.15,
+        "revenue_share_pct": 6.4
+      }
+    ],
+    "holiday_seasonality_lift": [
+      {
+        "holiday_period": "Pchum Ben",
+        "calendar_days": 20,
+        "avg_orders_per_day": 94.65,
+        "order_volume_lift_pct": 16.3,
+        "avg_delivered_rev_per_day_usd": 6700.91,
+        "revenue_lift_pct": 29.9,
+        "online_late_rate_pct": 41.22
+      },
+      {
+        "holiday_period": "Water Festival",
+        "calendar_days": 14,
+        "avg_orders_per_day": 96.0,
+        "order_volume_lift_pct": 17.9,
+        "avg_delivered_rev_per_day_usd": 6118.37,
+        "revenue_lift_pct": 18.6,
+        "online_late_rate_pct": 21.65
+      },
+      {
+        "holiday_period": "Khmer New Year",
+        "calendar_days": 22,
+        "avg_orders_per_day": 73.95,
+        "order_volume_lift_pct": -9.2,
+        "avg_delivered_rev_per_day_usd": 5242.77,
+        "revenue_lift_pct": 1.7,
+        "online_late_rate_pct": 44.8
+      },
+      {
+        "holiday_period": "Regular Period",
+        "calendar_days": 675,
+        "avg_orders_per_day": 81.4,
+        "order_volume_lift_pct": 0.0,
+        "avg_delivered_rev_per_day_usd": 5157.11,
+        "revenue_lift_pct": 0.0,
+        "online_late_rate_pct": 21.83
+      }
+    ],
+    "payment_rail_economics": [
+      {
+        "primary_payment_method": "KHQR",
+        "total_orders": 31335,
+        "order_share_pct": 52.39,
+        "cancelled_orders": 798,
+        "overall_cancel_rate_pct": 2.55,
+        "online_cancel_rate_pct": 2.63,
+        "repeat_order_rate_pct": 60.47,
+        "delivered_aov_usd": 69.73,
+        "cancelled_gmv_usd": 56796.79
+      },
+      {
+        "primary_payment_method": "Cash",
+        "total_orders": 15582,
+        "order_share_pct": 26.05,
+        "cancelled_orders": 1716,
+        "overall_cancel_rate_pct": 11.01,
+        "online_cancel_rate_pct": 15.04,
+        "repeat_order_rate_pct": 51.37,
+        "delivered_aov_usd": 66.37,
+        "cancelled_gmv_usd": 119337.53
+      },
+      {
+        "primary_payment_method": "Card",
+        "total_orders": 5889,
+        "order_share_pct": 9.85,
+        "cancelled_orders": 128,
+        "overall_cancel_rate_pct": 2.17,
+        "online_cancel_rate_pct": 2.4,
+        "repeat_order_rate_pct": 61.87,
+        "delivered_aov_usd": 70.6,
+        "cancelled_gmv_usd": 9653.51
+      },
+      {
+        "primary_payment_method": "Wing",
+        "total_orders": 5412,
+        "order_share_pct": 9.05,
+        "cancelled_orders": 216,
+        "overall_cancel_rate_pct": 3.99,
+        "online_cancel_rate_pct": 4.16,
+        "repeat_order_rate_pct": 58.38,
+        "delivered_aov_usd": 69.85,
+        "cancelled_gmv_usd": 15534.14
+      },
+      {
+        "primary_payment_method": "Voucher",
+        "total_orders": 1593,
+        "order_share_pct": 2.66,
+        "cancelled_orders": 27,
+        "overall_cancel_rate_pct": 1.69,
+        "online_cancel_rate_pct": 1.37,
+        "repeat_order_rate_pct": 55.9,
+        "delivered_aov_usd": 66.96,
+        "cancelled_gmv_usd": 1946.71
+      }
+    ],
+    "cohort_and_identity_summary": [
+      {
+        "months_since_first_order": 0,
+        "cohort_count": 24,
+        "weighted_retention_pct": 100.0
+      },
+      {
+        "months_since_first_order": 1,
+        "cohort_count": 23,
+        "weighted_retention_pct": 20.8
+      },
+      {
+        "months_since_first_order": 2,
+        "cohort_count": 22,
+        "weighted_retention_pct": 15.77
+      },
+      {
+        "months_since_first_order": 3,
+        "cohort_count": 21,
+        "weighted_retention_pct": 15.31
+      },
+      {
+        "months_since_first_order": 4,
+        "cohort_count": 20,
+        "weighted_retention_pct": 12.8
+      },
+      {
+        "months_since_first_order": 5,
+        "cohort_count": 19,
+        "weighted_retention_pct": 9.86
+      },
+      {
+        "months_since_first_order": 6,
+        "cohort_count": 18,
+        "weighted_retention_pct": 8.98
+      },
+      {
+        "months_since_first_order": 7,
+        "cohort_count": 17,
+        "weighted_retention_pct": 8.95
+      },
+      {
+        "months_since_first_order": 8,
+        "cohort_count": 16,
+        "weighted_retention_pct": 6.74
+      },
+      {
+        "months_since_first_order": 9,
+        "cohort_count": 15,
+        "weighted_retention_pct": 5.55
+      },
+      {
+        "months_since_first_order": 10,
+        "cohort_count": 14,
+        "weighted_retention_pct": 4.99
+      },
+      {
+        "months_since_first_order": 11,
+        "cohort_count": 13,
+        "weighted_retention_pct": 4.31
+      },
+      {
+        "months_since_first_order": 12,
+        "cohort_count": 12,
+        "weighted_retention_pct": 3.66
+      }
+    ],
+    "rfm_segments_summary": [
+      {
+        "segment_sort_order": 1,
+        "rfm_segment": "Champions",
+        "customer_count": 4820,
+        "customer_share_pct": 20.77,
+        "total_delivered_orders": 24572,
+        "total_revenue_usd": 1915776.6,
+        "revenue_share_pct": 50.2,
+        "avg_recency_days": 87.1,
+        "avg_frequency_orders": 5.1,
+        "avg_monetary_usd": 397.46,
+        "avg_review_score": 4.28
+      },
+      {
+        "segment_sort_order": 2,
+        "rfm_segment": "Loyal",
+        "customer_count": 4801,
+        "customer_share_pct": 20.69,
+        "total_delivered_orders": 11779,
+        "total_revenue_usd": 728856.28,
+        "revenue_share_pct": 19.1,
+        "avg_recency_days": 229.9,
+        "avg_frequency_orders": 2.45,
+        "avg_monetary_usd": 151.81,
+        "avg_review_score": 4.26
+      },
+      {
+        "segment_sort_order": 3,
+        "rfm_segment": "Potential Loyalists",
+        "customer_count": 2413,
+        "customer_share_pct": 10.4,
+        "total_delivered_orders": 2413,
+        "total_revenue_usd": 119112.48,
+        "revenue_share_pct": 3.12,
+        "avg_recency_days": 135.2,
+        "avg_frequency_orders": 1.0,
+        "avg_monetary_usd": 49.36,
+        "avg_review_score": 4.13
+      },
+      {
+        "segment_sort_order": 4,
+        "rfm_segment": "At Risk",
+        "customer_count": 4302,
+        "customer_share_pct": 18.54,
+        "total_delivered_orders": 9725,
+        "total_revenue_usd": 711310.4,
+        "revenue_share_pct": 18.64,
+        "avg_recency_days": 518.5,
+        "avg_frequency_orders": 2.26,
+        "avg_monetary_usd": 165.34,
+        "avg_review_score": 4.21
+      },
+      {
+        "segment_sort_order": 5,
+        "rfm_segment": "Hibernating",
+        "customer_count": 4028,
+        "customer_share_pct": 17.36,
+        "total_delivered_orders": 4028,
+        "total_revenue_usd": 201636.93,
+        "revenue_share_pct": 5.28,
+        "avg_recency_days": 393.4,
+        "avg_frequency_orders": 1.0,
+        "avg_monetary_usd": 50.06,
+        "avg_review_score": 4.17
+      },
+      {
+        "segment_sort_order": 6,
+        "rfm_segment": "Lost",
+        "customer_count": 2841,
+        "customer_share_pct": 12.24,
+        "total_delivered_orders": 2841,
+        "total_revenue_usd": 139369.52,
+        "revenue_share_pct": 3.65,
+        "avg_recency_days": 626.4,
+        "avg_frequency_orders": 1.0,
+        "avg_monetary_usd": 49.06,
+        "avg_review_score": 4.13
+      }
+    ],
+    "delivery_sla_cliff": [
+      {
+        "sla_sort_order": 1,
+        "sla_bucket": "On Time / Early",
+        "delivered_orders": 25962,
+        "order_share_pct": 76.93,
+        "total_revenue_usd": 1835411.84,
+        "avg_days_late": -0.25,
+        "reviewed_orders": 22610,
+        "avg_review_score": 4.51,
+        "one_star_orders": 540,
+        "one_star_rate_pct": 2.39,
+        "subsequent_repeat_rate_pct": 60.1
+      },
+      {
+        "sla_sort_order": 2,
+        "sla_bucket": "1-3 Days Late",
+        "delivered_orders": 3936,
+        "order_share_pct": 11.66,
+        "total_revenue_usd": 279106.37,
+        "avg_days_late": 2.02,
+        "reviewed_orders": 3462,
+        "avg_review_score": 3.44,
+        "one_star_orders": 462,
+        "one_star_rate_pct": 13.34,
+        "subsequent_repeat_rate_pct": 54.22
+      },
+      {
+        "sla_sort_order": 3,
+        "sla_bucket": "4-6 Days Late",
+        "delivered_orders": 2218,
+        "order_share_pct": 6.57,
+        "total_revenue_usd": 156984.71,
+        "avg_days_late": 5.0,
+        "reviewed_orders": 1967,
+        "avg_review_score": 2.15,
+        "one_star_orders": 925,
+        "one_star_rate_pct": 47.03,
+        "subsequent_repeat_rate_pct": 44.82
+      },
+      {
+        "sla_sort_order": 4,
+        "sla_bucket": "7+ Days Late",
+        "delivered_orders": 1632,
+        "order_share_pct": 4.84,
+        "total_revenue_usd": 116824.97,
+        "avg_days_late": 9.46,
+        "reviewed_orders": 1425,
+        "avg_review_score": 1.45,
+        "one_star_orders": 1077,
+        "one_star_rate_pct": 75.58,
+        "subsequent_repeat_rate_pct": 36.76
+      }
+    ],
+    "top_10_bottleneck_sellers": [
+      {
+        "seller_id": "SEL-022",
+        "seller_name": "Kampuchea Bulk Outlet",
+        "branch_id": "PP-ToulKork",
+        "branch_city": "Phnom Penh",
+        "seller_type": "3P Partner Merchant",
+        "online_delivered_orders": 828,
+        "late_shipment_count": 524,
+        "late_shipment_rate_pct": 63.29,
+        "avg_days_late": 3.4,
+        "avg_review_score": 3.18,
+        "one_star_rate_pct": 29.61,
+        "total_revenue_usd": 56058.4
+      },
+      {
+        "seller_id": "SEL-033",
+        "seller_name": "CrossProv Cargo Supply",
+        "branch_id": "PP-SenSok",
+        "branch_city": "Phnom Penh",
+        "seller_type": "3P Partner Merchant",
+        "online_delivered_orders": 755,
+        "late_shipment_count": 486,
+        "late_shipment_rate_pct": 64.37,
+        "avg_days_late": 3.55,
+        "avg_review_score": 3.12,
+        "one_star_rate_pct": 30.17,
+        "total_revenue_usd": 50908.11
+      },
+      {
+        "seller_id": "SEL-042",
+        "seller_name": "TonleSap Heavy Goods",
+        "branch_id": "SR-PubStreet",
+        "branch_city": "Siem Reap",
+        "seller_type": "3P Partner Merchant",
+        "online_delivered_orders": 570,
+        "late_shipment_count": 397,
+        "late_shipment_rate_pct": 69.65,
+        "avg_days_late": 3.67,
+        "avg_review_score": 3.02,
+        "one_star_rate_pct": 29.56,
+        "total_revenue_usd": 39641.53
+      },
+      {
+        "seller_id": "SEL-050",
+        "seller_name": "Angkor Wholesale Hub 3P",
+        "branch_id": "SR-WatBo",
+        "branch_city": "Siem Reap",
+        "seller_type": "3P Partner Merchant",
+        "online_delivered_orders": 614,
+        "late_shipment_count": 381,
+        "late_shipment_rate_pct": 62.05,
+        "avg_days_late": 3.33,
+        "avg_review_score": 3.23,
+        "one_star_rate_pct": 26.92,
+        "total_revenue_usd": 46130.95
+      },
+      {
+        "seller_id": "SEL-057",
+        "seller_name": "GulfTrade Electronics 3P",
+        "branch_id": "SHV-Otres",
+        "branch_city": "Sihanoukville",
+        "seller_type": "3P Partner Merchant",
+        "online_delivered_orders": 534,
+        "late_shipment_count": 346,
+        "late_shipment_rate_pct": 64.79,
+        "avg_days_late": 3.4,
+        "avg_review_score": 3.0,
+        "one_star_rate_pct": 31.49,
+        "total_revenue_usd": 39133.8
+      },
+      {
+        "seller_id": "SEL-062",
+        "seller_name": "PreahSihanouk Home Depot",
+        "branch_id": "SHV-Downtown",
+        "branch_city": "Sihanoukville",
+        "seller_type": "3P Partner Merchant",
+        "online_delivered_orders": 504,
+        "late_shipment_count": 338,
+        "late_shipment_rate_pct": 67.06,
+        "avg_days_late": 3.57,
+        "avg_review_score": 3.06,
+        "one_star_rate_pct": 32.65,
+        "total_revenue_usd": 40085.09
+      },
+      {
+        "seller_id": "SEL-006",
+        "seller_name": "AngkorMart SHV-Otres Hub",
+        "branch_id": "SHV-Otres",
+        "branch_city": "Sihanoukville",
+        "seller_type": "Branch Fulfillment",
+        "online_delivered_orders": 1100,
+        "late_shipment_count": 333,
+        "late_shipment_rate_pct": 30.27,
+        "avg_days_late": 1.3,
+        "avg_review_score": 3.95,
+        "one_star_rate_pct": 13.04,
+        "total_revenue_usd": 299865.12
+      },
+      {
+        "seller_id": "SEL-007",
+        "seller_name": "AngkorMart SHV-Downtown Hub",
+        "branch_id": "SHV-Downtown",
+        "branch_city": "Sihanoukville",
+        "seller_type": "Branch Fulfillment",
+        "online_delivered_orders": 1045,
+        "late_shipment_count": 311,
+        "late_shipment_rate_pct": 29.76,
+        "avg_days_late": 1.22,
+        "avg_review_score": 3.97,
+        "one_star_rate_pct": 12.27,
+        "total_revenue_usd": 78339.61
+      },
+      {
+        "seller_id": "SEL-056",
+        "seller_name": "PortBay Logistics Mart",
+        "branch_id": "SHV-Otres",
+        "branch_city": "Sihanoukville",
+        "seller_type": "3P Partner Merchant",
+        "online_delivered_orders": 417,
+        "late_shipment_count": 288,
+        "late_shipment_rate_pct": 69.06,
+        "avg_days_late": 3.49,
+        "avg_review_score": 3.15,
+        "one_star_rate_pct": 28.73,
+        "total_revenue_usd": 28832.9
+      },
+      {
+        "seller_id": "SEL-003",
+        "seller_name": "AngkorMart PP-SenSok Hub",
+        "branch_id": "PP-SenSok",
+        "branch_city": "Phnom Penh",
+        "seller_type": "Branch Fulfillment",
+        "online_delivered_orders": 1850,
+        "late_shipment_count": 282,
+        "late_shipment_rate_pct": 15.24,
+        "avg_days_late": 0.54,
+        "avg_review_score": 4.26,
+        "one_star_rate_pct": 6.56,
+        "total_revenue_usd": 131502.83
+      }
+    ],
+    "branch_performance_summary": [
+      {
+        "branch_city": "Phnom Penh",
+        "total_orders": 36394,
+        "delivered_orders": 33804,
+        "delivered_revenue_usd": 2307434.11,
+        "revenue_share_pct": 60.47,
+        "online_ontime_pct": 81.75,
+        "avg_review_score": 4.31,
+        "khqr_share_pct": 57.21
+      },
+      {
+        "branch_city": "Siem Reap",
+        "total_orders": 13731,
+        "delivered_orders": 12642,
+        "delivered_revenue_usd": 886086.22,
+        "revenue_share_pct": 23.22,
+        "online_ontime_pct": 78.67,
+        "avg_review_score": 4.28,
+        "khqr_share_pct": 45.38
+      },
+      {
+        "branch_city": "Sihanoukville",
+        "total_orders": 9686,
+        "delivered_orders": 8912,
+        "delivered_revenue_usd": 622541.88,
+        "revenue_share_pct": 16.31,
+        "online_ontime_pct": 56.22,
+        "avg_review_score": 3.97,
+        "khqr_share_pct": 44.23
+      }
+    ],
+    "identity_resolution_impact": [
+      {
+        "unique_customers": 24000,
+        "total_customer_accounts": 27276,
+        "multi_account_customers": 3276,
+        "multi_account_share_pct": 13.65,
+        "delivered_customers": 23205,
+        "repeat_customers": 12774,
+        "repeat_customer_rate_pct": 55.05
+      }
+    ]
+  }
+}
